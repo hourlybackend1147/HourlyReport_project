@@ -1,0 +1,38 @@
+spring:
+  application:
+    name: employee-hourly-work-report-system
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/hourly_reports}
+    username: ${SPRING_DATASOURCE_USERNAME:report_admin}
+    password: ${SPRING_DATASOURCE_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: Asia/Kolkata
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+app:
+  timezone: Asia/Kolkata
+  jwt:
+    secret: ${APP_JWT_SECRET}
+    expiration-ms: 43200000
+  admin:
+    email: ${APP_ADMIN_EMAIL:admin@company.com}
+    password: ${APP_ADMIN_PASSWORD:}
+  whatsapp:
+    provider-mode: ${WHATSAPP_PROVIDER_MODE:META_GROUPS_API}
+    meta-access-token: ${META_WHATSAPP_ACCESS_TOKEN:}
+    meta-phone-number-id: ${META_WHATSAPP_PHONE_NUMBER_ID:}
+    group-id: ${WHATSAPP_GROUP_ID:}
+    gateway-url: ${WHATSAPP_GATEWAY_URL:}
+    gateway-token: ${WHATSAPP_GATEWAY_TOKEN:}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html

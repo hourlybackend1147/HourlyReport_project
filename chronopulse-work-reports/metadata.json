@@ -1,0 +1,6 @@
+{
+  "name": "ChronoPulse Work Reports",
+  "description": "Employee Hourly Work Report Management & Automated WhatsApp Group Submission System with strict IST deadline enforcement.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

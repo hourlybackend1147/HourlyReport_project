@@ -1,0 +1,42 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: hourly_reports_pg
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-hourly_reports}
+      POSTGRES_USER: ${POSTGRES_USER:-report_admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me_strong_password}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-report_admin} -d ${POSTGRES_DB:-hourly_reports}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    container_name: hourly_reports_api
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-hourly_reports}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-report_admin}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-change_me_strong_password}
+      APP_JWT_SECRET: ${JWT_SECRET}
+      APP_ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@company.com}
+      APP_ADMIN_PASSWORD: ${ADMIN_INITIAL_PASSWORD}
+      WHATSAPP_PROVIDER_MODE: ${WHATSAPP_PROVIDER_MODE:-META_GROUPS_API}
+      META_WHATSAPP_ACCESS_TOKEN: ${META_WHATSAPP_ACCESS_TOKEN:-}
+      META_WHATSAPP_PHONE_NUMBER_ID: ${META_WHATSAPP_PHONE_NUMBER_ID:-}
+      WHATSAPP_GROUP_ID: ${WHATSAPP_GROUP_ID:-}
+      WHATSAPP_GATEWAY_URL: ${WHATSAPP_GATEWAY_URL:-}
+      WHATSAPP_GATEWAY_TOKEN: ${WHATSAPP_GATEWAY_TOKEN:-}
+    ports:
+      - "8080:8080"
+
+volumes:
+  pgdata:

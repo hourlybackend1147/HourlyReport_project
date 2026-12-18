@@ -1,0 +1,80 @@
+{
+  "info": {
+    "name": "Employee Hourly Work Report Management API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Login (Email + Password)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/auth/login-email",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"employee@company.com\",\n  \"password\": \"your-password\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Get Live IST Schedule",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/schedule/status",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Submit Work Report",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/reports/submit",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"periodCode\": \"REPORT_1\",\n  \"workDescription\": \"Completed API integration and unit tests.\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Admin - Add Employee",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/admin/employees",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Ananya Sharma\",\n  \"email\": \"ananya@company.com\"\n}"
+        }
+      }
+    }
+  ]
+}
